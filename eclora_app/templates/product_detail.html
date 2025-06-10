@@ -1,0 +1,45 @@
+<h4 class="mt-4">Customer Reviews</h4>
+
+{% if reviews %}
+<div class="mb-3">
+  <strong>Average Rating:</strong>
+  {% with total=0 count=0 %} {% for review in reviews %} {% with
+  total=total|add:review.rating count=count|add:"1" %} {% endwith %} {% endfor
+  %} {% with average=total|divisibleby:count %} {% for i in "12345" %} {% if
+  i|add:"0"|int <= average %}
+  <span class="text-warning">&#9733;</span>
+  {% else %}
+  <span class="text-muted">&#9733;</span>
+  {% endif %} {% endfor %}
+  <small class="text-muted">({{ count }} reviews)</small>
+  {% endwith %} {% endwith %}
+</div>
+{% endif %} {% for review in reviews %}
+<div class="mb-3">
+  <strong>{{ review.user.username }}</strong>
+  <div>
+    {% for i in "12345" %} {% if i|add:"0"|int <= review.rating %}
+    <span class="text-warning">&#9733;</span>
+    {% else %}
+    <span class="text-muted">&#9733;</span>
+    {% endif %} {% endfor %}
+  </div>
+  <p>{{ review.comment }}</p>
+</div>
+{% empty %}
+<p>No reviews yet. Be the first to review!</p>
+{% endfor %}
+
+<hr />
+
+{% if has_purchased %}
+<h5>Leave Your Review</h5>
+<form method="post" class="mb-4">
+  {% csrf_token %}
+  <div class="mb-3">{{ form.rating.label_tag }} {{ form.rating }}</div>
+  <div class="mb-3">{{ form.comment.label_tag }} {{ form.comment }}</div>
+  <button type="submit" class="btn btn-success">Submit Review</button>
+</form>
+{% else %}
+<p class="text-muted">You can only review this product after purchasing it.</p>
+{% endif %}

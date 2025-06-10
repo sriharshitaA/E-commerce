@@ -1,0 +1,72 @@
+{% extends 'base.html' %} {% load static %} {% load cart_extras %} {# for
+get_item filter #} {% block content %}
+<section class="py-5 bg-light">
+  <h1 class="fw-bolder text-center">Your Shopping Cart</h1>
+  <p class="text-muted text-center">Review and manage your items</p>
+</section>
+
+<div class="container my-4">
+  {% if cart_products %}
+  <div class="row">
+    {% for product in cart_products %}
+    <div class="col-md-4 mb-4">
+      <div class="card h-100 shadow-sm">
+        <img
+          class="card-img-top"
+          src="{{ product.image.url }}"
+          alt="{{ product.name }}"
+        />
+
+        <div class="card-body text-center">
+          <h5 class="fw-bolder">{{ product.name }}</h5>
+          <p>${{ product.price }}</p>
+          <p>Quantity: {{ cart_quantities|get_item:product.id }}</p>
+        </div>
+
+        <div class="card-footer text-center">
+          <form
+            method="post"
+            action="{% url 'cart_update' product.id %}"
+            class="mb-2"
+          >
+            {% csrf_token %}
+            <div class="d-flex justify-content-center align-items-center gap-2">
+              <input
+                type="number"
+                name="quantity"
+                value="{{ cart_quantities|get_item:product.id }}"
+                min="1"
+                class="form-control"
+                style="width: 70px"
+              />
+              <button class="btn btn-outline-primary btn-sm" type="submit">
+                Update
+              </button>
+            </div>
+          </form>
+
+          <form method="post" action="{% url 'cart_delete' product.id %}">
+            {% csrf_token %}
+            <button class="btn btn-outline-danger btn-sm" type="submit">
+              Remove
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="text-end mt-4">
+    <p>Subtotal: ${{ cart.cart_total }}</p>
+    <p>Discount: -${{ cart.get_discount }}</p>
+    <h5>Total: ${{ cart.get_total_price_after_discount }}</h5>
+
+  </div>
+  <a href="{% url 'checkout' %}" class="btn btn-primary">Proceed to Checkout</a>
+
+  {% else %}
+  <p class="text-center">Your cart is empty.</p>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-5">
+  <h2 class="mb-4">Your Wishlist</h2>
+
+  {% if wishlist_items %}
+    <div class="row">
+      {% for item in wishlist_items %}
+        <div class="col-md-4 mb-4">
+          <div class="card h-100">
+            <div class="card-body d-flex flex-column justify-content-between">
+              <div>
+                <h5 class="card-title">{{ item.product.name }}</h5>
+                <p class="card-text">${{ item.product.price }}</p>
+              </div>
+
+              <div class="mt-3">
+                <form method="POST" action="{% url 'add_to_cart' item.product.id %}" class="mb-2">
+                  {% csrf_token %}
+                  <input type="hidden" name="quantity" value="1">
+                  <button type="submit" class="btn btn-primary w-100">Add to Cart</button>
+                </form>
+
+                <a href="{% url 'remove_from_wishlist' item.product.id %}" class="btn btn-outline-danger w-100">
+                  Remove
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>No items in your wishlist.</p>
+  {% endif %}
+</div>
+{% endblock %}

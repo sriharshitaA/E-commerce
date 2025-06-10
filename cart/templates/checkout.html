@@ -1,0 +1,50 @@
+{% extends 'base.html' %} {% block content %}
+<div class="container mt-5">
+  <h2>Checkout</h2>
+  <form action="{% url 'apply_coupon' %}" method="post" class="d-flex gap-2 mb-3">
+  {% csrf_token %}
+  <input type="text" name="code" placeholder="Enter coupon code" class="form-control w-50" required>
+  <button type="submit" class="btn btn-primary">Apply</button>
+</form>
+  <form method="post">
+    {% csrf_token %} {{ form.name.label_tag }} {{ form.name }}<br /><br />
+    {{ form.email.label_tag }} {{ form.email }}<br /><br />
+    {{ form.address.label_tag }} {{ form.address }}<br /><br />
+    {{ form.payment_method.label_tag }} {{ form.payment_method }}<br /><br />
+
+    <div id="card-section" style="display: none">
+      <h5>Card Details</h5>
+      {{ form.card_number.label_tag }} {{ form.card_number }}<br /><br />
+      {{ form.card_expiry.label_tag }} {{ form.card_expiry }}<br /><br />
+      {{ form.card_cvv.label_tag }} {{ form.card_cvv }}<br /><br />
+    </div>
+
+
+{% if request.session.coupon_id %}
+  <div class="alert alert-success">
+    Coupon applied: <strong>{{ request.session.coupon_id }}</strong>
+  </div>
+{% endif %}
+
+    <button type="submit" class="btn btn-success">Place Order</button>
+  </form>
+</div>
+
+<script>
+  const paymentSelect = document.querySelector('[name="payment_method"]');
+  const cardSection = document.getElementById("card-section");
+
+  paymentSelect.addEventListener("change", function () {
+    if (this.value === "card") {
+      cardSection.style.display = "block";
+    } else {
+      cardSection.style.display = "none";
+    }
+  });
+
+  // Initial trigger on page load
+  if (paymentSelect.value === "card") {
+    cardSection.style.display = "block";
+  }
+</script>
+{% endblock %}

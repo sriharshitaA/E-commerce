@@ -1,0 +1,100 @@
+[
+    {
+      "id": 1,
+      "name": "Honey Lip Balm",
+      "description": "Indulge in the natural goodness of Honey Lip Balm, a soothing and moisturizing balm that keeps your lips soft, smooth, and nourished with the sweet essence of honey.",
+      "price": 6,
+      "Category":"Lip balms",
+      "image": "/media/uploads/product/honey_lipbalm.jpg"
+    },
+    {
+      "id": 2,
+      "name": "Berry Bloom Lip Balm",
+      "description": "Treat your lips to the sweet, refreshing burst of nature with Berry Bloom Lip Balm, a nourishing balm infused with a delightful berry scent and rich moisture.",
+      "price": 6,
+      "Category":"Lip balms",
+      "image": "/media/uploads/product/berrybloom2_lipbalm.jpg"
+    },
+    {
+      "id": 3,
+      "name": "Dark Desire Lip Balm",
+      "description":"Indulge in the luxurious, rich nourishment of Dark Desire Lip Balm, a deep, sensuous balm that leaves your lips soft and hydrated with a hint of mystery.",
+      "price": 7,
+      "Category":"Lip balms",
+      "image": "/media/uploads/product/darkdesire_lipbalm.jpg"
+    },
+    {
+      "id": 4,
+      "name": "Lustre Lip Balm",
+      "description":"Give your lips a radiant, healthy glow with Lustre Lip Balm, a luxurious, ultra-moisturizing balm that enhances your natural lip color with a beautiful shine.",
+      "price": 7,
+      "Category":"Lip balms",
+      "image": "/media/uploads/product/lustre_lipbalm.jpg"
+      
+    },
+    {
+        "id": 5,
+        "name": "Coral Lip Gloss",
+        "description": "Bring a splash of sunshine to your lips with Coral Lip Gloss, a beautiful balance of orange and pink tones for a fresh, vibrant look.",
+        "price": 11,
+        "Category":"Lip gloss",
+        "image": "/media/uploads/product/coral_lipgloss.jpg"
+      },
+      {
+        "id": 6,
+        "name": "Merlot Lip Gloss",
+        "description": "Make a bold, sultry statement with Merlot Lip Gloss, a deep wine-red shade that adds sophistication to any look.",
+        "price": 12,
+        "Category":"Lip gloss",
+        "image": "/media/uploads/product/merlot_lipgloss.jpg"
+      },
+      {
+        "id": 7,
+        "name": "Hue Lip Gloss",
+        "description":"Unleash the perfect tint with Hue Lip Gloss, your go-to for a pop of color and radiant shine.",
+        "price": 10,
+        "Category":"Lip gloss",
+        "image": "/media/uploads/product/hue_lipgloss.jpg"
+      },
+      {
+        "id": 8,
+        "name": "Pink Madness 3-Pack Lip Gloss",
+        "description":"Get ready to shine with the Pink Madness 3-Pack, a vibrant collection of lip glosses in irresistible pink shades.",
+        "price": 25,
+        "Category":"Lip gloss",
+        "image": "/media/uploads/product/pinkmadness3pack_lipgloss.jpg"
+      },
+      {
+        "id": 9,
+        "name": "Gilded Rose Lipstick",
+        "description": "Indulge in luxury with Gilded Rose Lipstick, a mesmerizing blend of soft rose tones and a touch of golden shimmer.",
+        "price": 16,
+        "Category":"Lip sticks",
+        "image": "/media/uploads/product/gildedrose_lipstick_NZpAk0F.jpeg"
+      },
+      {
+        "id": 10,
+        "name": "Crimson Lipstick",
+        "description": "Make a bold statement with our Crimson Lipstick, a stunning true red that exudes confidence and elegance.",
+        "price": 13,
+        "Category":"Lip sticks",
+        "image": "/media/uploads/product/crimson_lipstick_xPWHR5w.jpg"
+      },
+      {
+        "id": 11,
+        "name": "Multipack - Luxe Lounge Lipsticks",
+        "description":"Elevate your style effortlessly with the Luxe Lounge Lipstick Multipack, a curated selection of luxurious shades designed for every occasion.",
+        "price": 49,
+        "Category":"Lip sticks",
+        "image": "/media/uploads/product/4multipack_luxelounge_lipstick_e20n4yU.jpg"
+      },
+      {
+        "id": 12,
+        "name": "Twin pack - Honey & Haze",
+        "description":"Enhance your natural beauty with the Twin Pack featuring our best-selling shades, Honey and Haze.",
+        "price": 25,
+        "Category":"Lip sticks",
+        "image": "/media/uploads/product/twinpack_honeyandhaze_lipstick_nngZCzM.jpg"
+      }
+    
+  ]

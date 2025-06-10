@@ -1,0 +1,188 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load dict_extras %}
+
+{% block content %}
+<meta name="csrf-token" content="{{ csrf_token }}" />
+
+<section class="py-5 bg-light">
+  <h1 class="fw-bolder text-center">{{ category.name }}</h1>
+
+  <!-- Sort Dropdown -->
+  <div class="container px-2 px-lg-3 mt-3">
+    <div class="d-flex justify-content-end mb-3">
+      <div class="dropdown">
+        <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+          Sort by
+        </button>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="?sort=low_to_high">Price: Low to High</a></li>
+          <li><a class="dropdown-item" href="?sort=high_to_low">Price: High to Low</a></li>
+          <li><a class="dropdown-item" href="?sort=alphabetical">Alphabetical</a></li>
+          <li><a class="dropdown-item" href="?sort=rating">Rating</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center">
+      {% for product in products %}
+      <div class="col mb-5">
+        <div class="card h-100 d-flex flex-column">
+
+          <!-- Product Image -->
+          <img class="card-img-top" src="{{ product.image.url }}" alt="{{ product.name }}" style="height: 200px; object-fit: cover;" />
+
+          <!-- Product Info -->
+          <div class="card-body p-4 d-flex flex-column flex-grow-1">
+            <div class="text-center">
+              <h5 class="fw-bolder">{{ product.name }}</h5>
+              <p class="text-muted small">{{ product.description }}</p>
+              <p class="fw-bold">${{ product.price }}</p>
+            </div>
+
+            <!-- Average Rating -->
+            <div class="text-center mb-2">
+              {% with avg=product.avg_rating %}
+                {% if avg %}
+                  {% for i in stars %}
+                    {% if i <= avg %}
+                      <span class="text-warning">&#9733;</span>
+                    {% else %}
+                      <span class="text-muted">&#9733;</span>
+                    {% endif %}
+                  {% endfor %}
+                  <small class="text-muted">({{ avg|floatformat:1 }})</small>
+                {% else %}
+                  <span class="text-muted">No ratings yet</span>
+                {% endif %}
+              {% endwith %}
+            </div>
+
+            <!-- User Star Rating -->
+            <div class="text-center star-rating mt-auto" data-product-id="{{ product.id }}">
+              {% for star in stars %}
+                <span class="star {% if product.user_rating and star <= product.user_rating %}text-warning{% else %}text-muted{% endif %}"
+                      data-value="{{ star }}" style="cursor: pointer;" title="Rate {{ star }} stars">
+                  &#9733;
+                </span>
+              {% endfor %}
+            </div>
+          </div>
+
+          <!-- Wishlist -->
+          <div class="text-center mb-2">
+            {% if user.is_authenticated %}
+              {% if product.id in user_wishlist %}
+                <a href="{% url 'remove_from_wishlist' product.id %}" class="text-danger">💔 Delete from Wishlist</a>
+              {% else %}
+                <a href="{% url 'add_to_wishlist' product.id %}" class="text-primary">♡ Add to Wishlist</a>
+              {% endif %}
+            {% else %}
+              <a href="{% url 'login' %}?next={{ request.path }}" class="text-primary">♡ Login to save to Wishlist</a>
+            {% endif %}
+          </div>
+
+          <!-- Add to Cart -->
+          <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
+            <div class="text-center">
+              <form method="POST"
+                    class="add-to-cart-form"
+                    data-product-id="{{ product.id }}"
+                    action="{% url 'add_to_cart' product.id %}">
+                {% csrf_token %}
+                <div class="form-group d-flex justify-content-center align-items-center gap-2">
+                  <label for="product-quantity-{{ product.id }}">Qty:</label>
+                  <input type="number"
+                         name="quantity"
+                         id="product-quantity-{{ product.id }}"
+                         value="1"
+                         min="1"
+                         class="form-control"
+                         style="width: 80px;" />
+                </div>
+                <button type="submit" class="btn btn-outline-dark mt-2">
+                  Add To Cart
+                </button>
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- AJAX Scripts -->
+<script>
+  const csrftoken = document.querySelector('meta[name="csrf-token"]').content;
+
+  // Star rating
+  document.querySelectorAll(".star-rating").forEach((ratingDiv) => {
+    const productId = ratingDiv.dataset.productId;
+    ratingDiv.querySelectorAll(".star").forEach((star) => {
+      star.addEventListener("click", () => {
+        const ratingValue = star.dataset.value;
+        fetch("{% url 'submit_rating' %}", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-CSRFToken": csrftoken,
+          },
+          body: JSON.stringify({
+            product_id: productId,
+            rating: ratingValue,
+          }),
+        })
+        .then((response) => response.json())
+        .then((data) => {
+          if (data.success) {
+            ratingDiv.querySelectorAll(".star").forEach((s) => {
+              s.classList.toggle("text-warning", s.dataset.value <= ratingValue);
+              s.classList.toggle("text-muted", s.dataset.value > ratingValue);
+            });
+            alert("Rating submitted!");
+          } else {
+            alert(data.error || "Error submitting rating.");
+          }
+        })
+        .catch(() => alert("Error submitting rating."));
+      });
+    });
+  });
+
+  // Add to cart
+  document.querySelectorAll(".add-to-cart-form").forEach((form) => {
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const productId = this.dataset.productId;
+      const quantity = this.querySelector('input[name="quantity"]').value;
+
+      fetch(this.action, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          "X-CSRFToken": csrftoken,
+          "X-Requested-With": "XMLHttpRequest",
+        },
+        body: new URLSearchParams({
+          quantity: quantity,
+          csrfmiddlewaretoken: csrftoken,
+        }),
+      })
+      .then((response) => response.json())
+      .then((data) => {
+        if (data.success) {
+          document.getElementById("cart_quantity").textContent = data.total_items;
+          alert(data.message);
+        } else {
+          alert(data.error || "Failed to add to cart.");
+        }
+      })
+      .catch(() => alert("Failed to add to cart."));
+    });
+  });
+</script>
+{% endblock %}

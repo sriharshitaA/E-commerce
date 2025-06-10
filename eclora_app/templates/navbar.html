@@ -1,0 +1,150 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-light fixed-navbar">
+  <div class="container px-4 px-lg-5">
+    <a class="navbar-brand" href="{% url 'index' %}">ÈCLORA</a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarSupportedContent"
+      aria-controls="navbarSupportedContent"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
+        <li class="nav-item">
+          <a
+            class="nav-link active"
+            aria-current="page"
+            href="{% url 'index' %}"
+            >Home</a
+          >
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'about' %}">About</a>
+        </li>
+
+        {% if user.is_authenticated %}
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'logout' %}">Logout</a>
+          <a class="nav-link" href="{% url 'my_orders' %}">My Orders</a>
+        </li>
+
+        {% else %}
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'login' %}">Login</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'register' %}">Register</a>
+        </li>
+        {% endif %}
+
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            id="navbarDropdown"
+            href="#"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            Categories
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+            <li>
+              <a
+                class="dropdown-item"
+                href="{% url 'category_view' 'Lip balms' %}"
+                >Lip Balms</a
+              >
+            </li>
+            <li>
+              <a
+                class="dropdown-item"
+                href="{% url 'category_view' 'Lip sticks' %}"
+                >Lip Sticks</a
+              >
+            </li>
+            <li>
+              <a
+                class="dropdown-item"
+                href="{% url 'category_view' 'Lip gloss' %}"
+                >Lip Gloss</a
+              >
+            </li>
+          </ul>
+        </li>
+      </ul>
+      {% if user.is_authenticated %}
+      <button
+        type="button"
+        class="transparent-button"
+        onclick="window.location.href='{% url 'wishlist' %}'"
+        aria-label="Go to wishlist"
+      >
+      ❤️({{ wishlist_count }})
+      </button>
+      {% else %}
+      <button
+        type="button"
+        class="transparent-button"
+        onclick="window.location.href='{% url 'login' %}?next={{ request.path }}'"
+        aria-label="Login to see wishlist"
+      >
+        Login to see Wishlist
+      </button>
+      {% endif %}
+
+      <!-- Cart Button -->
+      <form class="d-flex">
+        <a href="{% url 'cart_summary' %}" class="btn btn-outline-dark">
+          <i class="bi-cart-fill me-1"></i>
+          Cart
+          <span
+            class="badge bg-dark text-white ms-1 rounded-pill"
+            id="cart_quantity"
+          >
+            {{ cart_count|default:"0" }}
+          </span>
+        </a>
+      </form>
+    </div>
+  </div>
+  <style>
+    .btn-teal {
+      background-color: #00796b; /* deep teal */
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+    }
+    .btn-teal:hover {
+      background-color: #004d40; /* darker teal on hover */
+    }
+   .fixed-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1030; /* make sure it's above other elements */
+}
+.transparent-button {
+  background: transparent;
+  border: none;
+  color: #c71585;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 4px 8px;
+  transition: color 0.3s ease;
+}
+.transparent-button:hover {
+  color: #8b0047;
+  text-decoration: underline;
+}
+
+  </style>
+</nav>

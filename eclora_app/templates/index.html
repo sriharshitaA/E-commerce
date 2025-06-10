@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<!-- Scrolling Offer Banner -->
+<div class="scrolling-text-wrapper">
+  <div class="scrolling-text">
+    🌟 Limited Time Offer: Get 20% OFF on all beauty products! Use code: SAVE20 at checkout 🌟
+    &nbsp;&nbsp;&nbsp;&nbsp;
+    🔥 Best Seller: Buy our {{ best_seller.name }} — ${{ best_seller.price }} 🔥
+  </div>
+</div>
+
+
+<!-- Hero Image -->
+<section class="py-5">
+  <div class="container px-4 px-lg-5 my-5">
+    <img class="card-img-top" src="{% static 'images/homeBackground.jpg' %}" />
+    <br /><br />
+  </div>
+</section>
+
+<!-- Product Section -->
+<section class="py-5 bg-light">
+  <h1 class="fw-bolder text-center">Our Products</h1>
+  <p class="text-muted text-center">
+    Explore our wide range of lip care and beauty products
+  </p>
+
+  <div class="container px-4 px-lg-5 mt-5">
+    {% for category, products in grouped_products.items %}
+      <h2 class="fw-bolder mb-4">{{ category }}</h2>
+      <div class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center">
+        {% for product in products %}
+        <!-- Product Card -->
+        <div class="col mb-5">
+          <div class="card h-100 d-flex flex-column">
+            <img class="card-img-top" src="{{ product.image.url }}" alt="{{ product.name }}" style="object-fit: cover; height: 200px;" />
+
+            <div class="card-body d-flex flex-column justify-content-between p-4">
+              <div class="text-center mb-2">
+                <h5 class="fw-bolder">{{ product.name }}</h5>
+                <p class="text-muted small text-truncate" style="max-height: 3.6em; overflow: hidden;">{{ product.description }}</p>
+              </div>
+
+              <div class="d-flex justify-content-between align-items-center mt-auto px-2">
+                <p class="fw-bold mb-0">${{ product.price }}</p>
+                <div>
+                  {% with avg=product.avg_rating %}
+                    {% if avg %}
+                      {% for i in stars %}
+                        {% if i <= avg %}
+                          <span class="text-warning small">&#9733;</span>
+                        {% else %}
+                          <span class="text-muted small">&#9733;</span>
+                        {% endif %}
+                      {% endfor %}
+                      <small class="text-muted">({{ avg|floatformat:1 }})</small>
+                    {% else %}
+                      <span class="text-muted small">No ratings</span>
+                    {% endif %}
+                  {% endwith %}
+                </div>
+              </div>
+
+              <div class="text-center mt-2">
+                {% if user.is_authenticated %}
+                  {% if product.id in user_wishlist %}
+                    <a href="{% url 'remove_from_wishlist' product.id %}" class="text-danger">💔Delete from Wishlist</a>
+                  {% else %}
+                    <a href="{% url 'add_to_wishlist' product.id %}" class="text-primary">♡ Add to Wishlist</a>
+                  {% endif %}
+                {% else %}
+                  <a href="{% url 'login' %}?next={{ request.path }}" class="text-primary">♡ Login to save to Wishlist</a>
+                {% endif %}
+              </div>
+            </div>
+
+            <div class="card-footer p-4 pt-0 border-top-0 bg-transparent mt-auto">
+              <div class="text-center">
+                <form method="POST" action="{% url 'add_to_cart' product.id %}">
+                  {% csrf_token %}
+                  <div class="d-flex justify-content-center align-items-center gap-2">
+                    <input type="number" name="quantity" value="1" min="1" class="form-control" style="width: 60px" />
+                    <button type="submit" class="btn btn-success">Add to Cart</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Scrolling CSS -->
+<style>
+.scrolling-text-wrapper {
+  width: 100%;
+  overflow: hidden;
+  background-color: #fff0f5;
+  padding: 10px 0;
+}
+
+.scrolling-text {
+  display: inline-block;
+  white-space: nowrap;
+  animation: scroll-left 18s linear infinite;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #c71585;
+  padding-left: 100%;
+}
+
+.scrolling-text:hover {
+  animation-play-state: paused;
+}
+
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+</style>
+{% endblock %}

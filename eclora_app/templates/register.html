@@ -1,0 +1,27 @@
+{%extends 'base.html' %} {% block content %}
+<section class="py-5">
+  <div class="container px-4 px-lg-5 my-5">
+    <div class="row gx-4 gx-lg-5 align-items-center">
+      <h1 class="display-5 fw-bolder">Register</h1>
+      <p class="lead">Register to create a new User Account</p>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="row">
+    <div class="col-md-6 offset-md-3">
+      <form method="POST" action="{% url 'register' %}">
+        {% csrf_token %} {{ form.as_p }}
+        <br /><br />
+        <button type="submit" class="btn btn-secondary">Register</button>
+      </form>
+      <br /><br />
+      <br /><br />
+      <br /><br />
+      <br /><br />
+      <br /><br />
+    </div>
+  </div>
+</div>
+{% endblock %}
